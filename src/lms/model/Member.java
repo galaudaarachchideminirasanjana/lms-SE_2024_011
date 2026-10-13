@@ -10,10 +10,10 @@ public class Member {
         setMemberId(memberId);
         setName(name);
         this.maxBorrowLimit = maxBorrowLimit;
-        this.borrowedCount = 0; // ආරම්භයේදී ණයට ගත් අයිතම ගණන 0 කි
+        this.borrowedCount = 0;
     }
 
-    // Getters
+
     public String getMemberId() {
         return memberId;
     }
@@ -30,7 +30,7 @@ public class Member {
         return maxBorrowLimit;
     }
 
-    // Setters with Validation
+
     public void setMemberId(String memberId) {
         if (memberId == null || memberId.trim().isEmpty()) {
             throw new IllegalArgumentException("Member ID cannot be blank");
