@@ -23,7 +23,6 @@ public boolean isBorrowed() {
     return isBorrowed;
 }
 
-// Setters with Validation
 public void setId(String id) {
     if (id == null || id.trim().isEmpty()) {
         throw new IllegalArgumentException("Id cannot be blank");

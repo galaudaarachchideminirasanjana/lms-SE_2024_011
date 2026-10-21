@@ -4,7 +4,7 @@ import lms.model.Book;
 import lms.model.DVD;
 import lms.model.Student;
 import lms.model.Staff;
-import lms.model.Library;
+import lms.service.Library;
 
 public class Main {
     public static void main(String[] args) {
