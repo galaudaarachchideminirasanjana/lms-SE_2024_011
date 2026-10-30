@@ -1,9 +1,6 @@
 package lms;
 
-import lms.model.Book;
-import lms.model.DVD;
-import lms.model.Student;
-import lms.model.Staff;
+import lms.model.*;
 import lms.service.Library;
 
 public class Main {
@@ -46,5 +43,13 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Rejected invalid book: " + e.getMessage());
         }
+
+        Book b = new Book("B9", "Test", "Someone");
+        LibraryItem same = b;
+        library.addItem(b);
+        library.addItem(same);
     }
+    //LibraryItem item = d1;
+//item.getDurationMinutes();
+
 }

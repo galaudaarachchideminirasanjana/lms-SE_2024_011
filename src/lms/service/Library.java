@@ -49,9 +49,10 @@ public class Library {
         }
     }
     public void  printAllLateFees(int daysLate){
-        System.out.println("Late fees if"+daysLate+"day Late");
-        for (LibraryItem item:items){
-            System.out.println(item.getTitle()+":"+item.calculateLateFee(daysLate));
+
+        System.out.println("Late fees if " + daysLate + " day(s) late ");
+        for (LibraryItem item : items) {
+            System.out.println(item.getTitle() + " (" + item.getClass().getSimpleName() + "): " + item.calculateLateFee(daysLate));
         }
     }
     public void streamIfPossible(LibraryItem item){
