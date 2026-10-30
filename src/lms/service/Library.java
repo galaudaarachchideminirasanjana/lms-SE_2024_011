@@ -1,5 +1,6 @@
 package lms.service;
 
+import lms.model.DVD;
 import lms.model.LibraryItem;
 import lms.model.Member;
 
@@ -10,9 +11,11 @@ public class Library {
     private List<LibraryItem> items;
     private List<Member> members;
 
+
     public Library() {
         this.items = new ArrayList<>();
         this.members = new ArrayList<>();
+
     }
 
     public void addItem(LibraryItem item) {
@@ -23,6 +26,7 @@ public class Library {
         members.add(member);
     }
 
+
     public List<LibraryItem> getItems() {
         return items;
     }
@@ -30,8 +34,9 @@ public class Library {
     public List<Member> getMembers() {
         return members;
     }
+
     public void listItems(){
-        System.out.println("Items in the library")
+        System.out.println("Items in the library");
         for(LibraryItem item:items){
             System.out.println(item);
         }
@@ -49,6 +54,13 @@ public class Library {
             System.out.println(item.getTitle()+":"+item.calculateLateFee(daysLate));
         }
     }
-
+    public void streamIfPossible(LibraryItem item){
+        if (item instanceof DVD){
+            DVD dvd =(DVD) item;
+        }
+        else{
+            System.out.println(item.getTitle()+"cant stream it isnt DVD");
+        }
+    }
 
 }
