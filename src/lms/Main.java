@@ -44,10 +44,10 @@ public class Main {
             System.out.println("Rejected invalid book: " + e.getMessage());
         }
 
-        Book b = new Book("B9", "Test", "Someone");
+        /*Book b = new Book("B9", "Test", "Someone");
         LibraryItem same = b;
         library.addItem(b);
-        library.addItem(same);
+        library.addItem(same); */
     }
     //LibraryItem item = d1;
 //item.getDurationMinutes();
