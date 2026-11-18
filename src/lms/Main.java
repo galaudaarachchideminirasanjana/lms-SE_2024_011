@@ -1,6 +1,11 @@
 package lms;
 
 import lms.model.*;
+import lms.model.Book;
+import lms.model.DVD;
+import lms.model.Magazine;
+import lms.model.Student;
+import lms.model.Staff;
 import lms.service.Library;
 
 public class Main {
@@ -45,10 +50,25 @@ public class Main {
             System.out.println("Rejected invalid book: " + e.getMessage());
         }
 
-        Book b = new Book("B9", "Test", "Someone");
-        LibraryItem same = b;
-        library.addItem(b);
-        library.addItem(same);
+        System.out.println("--- Late fees if 3 day(s) late ---");
+        library.printAllLateFees(3);
+
+
+        System.out.println("--- Loans ---");
+        library.lend(book, new Student("S001", "Nadeesha Perera"));
+        library.lend(book, new Staff("ST001", "Mr. Kasun Silva"));
+        library.lend(dvd, new Staff("ST001", "Mr. Kasun Silva"));
+
+        System.out.println("--- Reservations ---");
+        library.reserveIfPossible(book, new Staff("ST001", "Mr. Kasun Silva"));
+        library.reserveIfPossible(dvd, new Staff("ST001", "Mr. Kasun Silva"));
+        System.out.println("--- Loans ---");
+
+        System.out.println("--- Members ranked by activity ---");
+        library.printMembersByActivity();
+
+
+
     }
     //LibraryItem item = d1;
 //item.getDurationMinutes();

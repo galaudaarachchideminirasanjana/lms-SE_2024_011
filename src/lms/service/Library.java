@@ -3,7 +3,11 @@ package lms.service;
 import lms.model.DVD;
 import lms.model.LibraryItem;
 import lms.model.Member;
+import lms.model.Loanable;
+import lms.model.Reservable;
 
+
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,13 +59,38 @@ public class Library {
             System.out.println(item.getTitle() + " (" + item.getClass().getSimpleName() + "): " + item.calculateLateFee(daysLate));
         }
     }
-    public void streamIfPossible(LibraryItem item){
-        if (item instanceof DVD){
-            DVD dvd =(DVD) item;
-        }
-        else{
-            System.out.println(item.getTitle()+"cant stream it isnt DVD");
+
+   public  void  lend(Loanable thing, Member member) {
+        thing.loan(member);
+    }
+
+    public void reserveIfPossible(LibraryItem item, Member member) {
+        if (item instanceof Reservable) {
+            Reservable reservableItem = (Reservable) item;
+            reservableItem.reserve(member);
+        } else {
+            System.out.println(item.getTitle() + " cannot be reserved.");
         }
     }
 
-}
+    public void printMembersByActivity() {
+        List<Member> sortedMembers = new ArrayList<>(members);
+        Collections.sort(sortedMembers);
+        for (Member m : sortedMembers) {
+            System.out.println(m.getName() + " (" + m.getBorrowedCount() + " borrowed)");
+        }
+    }
+
+
+
+        public void streamIfPossible(LibraryItem item) {
+            if (item instanceof DVD) {
+                DVD dvd = (DVD) item;
+                System.out.println("Streaming " + dvd.getTitle() + " (" + dvd.getDurationMinutes() + " min)..");
+            } else {
+                System.out.println(item.getTitle() + "cant stream it isnt DVD");
+            }
+        }
+
+
+    }
