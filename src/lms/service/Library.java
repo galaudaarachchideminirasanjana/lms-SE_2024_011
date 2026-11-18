@@ -1,0 +1,54 @@
+package lms.service;
+
+import lms.model.LibraryItem;
+import lms.model.Member;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Library {
+    private List<LibraryItem> items;
+    private List<Member> members;
+
+    public Library() {
+        this.items = new ArrayList<>();
+        this.members = new ArrayList<>();
+    }
+
+    public void addItem(LibraryItem item) {
+        items.add(item);
+    }
+
+    public void addMember(Member member) {
+        members.add(member);
+    }
+
+    public List<LibraryItem> getItems() {
+        return items;
+    }
+
+    public List<Member> getMembers() {
+        return members;
+    }
+    public void listItems(){
+        System.out.println("Items in the library")
+        for(LibraryItem item:items){
+            System.out.println(item);
+        }
+    }
+
+    public void listMembers(){
+        System.out.println("registered members");
+        for(Member member:members){
+            System.out.println(member);
+        }
+    }
+    public void  printAllLateFees(int daysLate){
+        System.out.println("Late fees if"+daysLate+"day Late");
+        for (LibraryItem item:items){
+            System.out.println(item.getTitle()+":"+item.calculateLateFee(daysLate));
+        }
+    }
+
+
+}
