@@ -36,7 +36,8 @@ public void setTitle(String title) {
     }
     this.title = title;
 }public void borrowItem() {
-    this.isBorrowed = true;
+
+        this.isBorrowed = true;
 }
 
 public void returnItem() {
@@ -45,7 +46,8 @@ public void returnItem() {
 
 
 public double calculateLateFee(int daysLate) {
-    return daysLate * 10.0;
+
+        return daysLate * 10.0;
 }
 
 @Override

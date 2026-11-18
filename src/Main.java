@@ -1,9 +1,6 @@
 package lms;
 
-import lms.model.Book;
-import lms.model.DVD;
-import lms.model.Student;
-import lms.model.Staff;
+import lms.model.*;
 import lms.service.Library;
 
 public class Main {
@@ -35,12 +32,24 @@ public class Main {
         for (var item : library.getItems()) {
             System.out.println(item.getTitle() + ": " + item.calculateLateFee(3));
         }
-
+        System.out.println("--- Testing Stream Function ---");
+        DVD dvd = new DVD("D001", "Introduction to Algorithms", 120);
+        Book book = new Book("B001", "Clean Code", "Robert C. Martin");
+        library.streamIfPossible(dvd);
+        library.streamIfPossible(book);
 
         try {
             new Book("B003", "", "Author Name");
         } catch (IllegalArgumentException e) {
             System.out.println("Rejected invalid book: " + e.getMessage());
         }
+
+        Book b = new Book("B9", "Test", "Someone");
+        LibraryItem same = b;
+        library.addItem(b);
+        library.addItem(same);
     }
+    //LibraryItem item = d1;
+//item.getDurationMinutes();
+
 }
