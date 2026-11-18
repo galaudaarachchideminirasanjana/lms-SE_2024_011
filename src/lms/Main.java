@@ -32,6 +32,7 @@ public class Main {
         for (var item : library.getItems()) {
             System.out.println(item.getTitle() + ": " + item.calculateLateFee(3));
         }
+
         System.out.println("--- Testing Stream Function ---");
         DVD dvd = new DVD("D001", "Introduction to Algorithms", 120);
         Book book = new Book("B001", "Clean Code", "Robert C. Martin");
@@ -44,10 +45,10 @@ public class Main {
             System.out.println("Rejected invalid book: " + e.getMessage());
         }
 
-        /*Book b = new Book("B9", "Test", "Someone");
+        Book b = new Book("B9", "Test", "Someone");
         LibraryItem same = b;
         library.addItem(b);
-        library.addItem(same); */
+        library.addItem(same);
     }
     //LibraryItem item = d1;
 //item.getDurationMinutes();
