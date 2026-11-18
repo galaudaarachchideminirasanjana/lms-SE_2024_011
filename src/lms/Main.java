@@ -68,7 +68,7 @@ public class Main {
         library.printMembersByActivity();
 
 
-        LibraryItem item = new LibraryItem("X", "Y");
+        //LibraryItem item = new LibraryItem("X", "Y");  experiment 01 lab 03
     }
     //LibraryItem item = d1;
 //item.getDurationMinutes();

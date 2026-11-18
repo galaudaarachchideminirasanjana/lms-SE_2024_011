@@ -17,9 +17,9 @@ public class Magazine extends LibraryItem{
             this.issueNumber = issueNumber;
         }
 
-        @Override
+        /*@Override
         public double calculateLateFee(int daysLate) {
             return daysLate * 5.0;
-        }
+        }*/
     }
 
