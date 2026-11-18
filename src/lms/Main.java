@@ -68,7 +68,7 @@ public class Main {
         library.printMembersByActivity();
 
 
-
+        LibraryItem item = new LibraryItem("X", "Y");
     }
     //LibraryItem item = d1;
 //item.getDurationMinutes();
