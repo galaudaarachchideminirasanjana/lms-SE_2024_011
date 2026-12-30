@@ -8,6 +8,9 @@ import lms.model.Student;
 import lms.model.Staff;
 import lms.service.Library;
 
+import lms.exception.ItemNotAvailableException;
+import lms.exception.MemberNotFoundException;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -53,11 +56,14 @@ public class Main {
         System.out.println("--- Late fees if 3 day(s) late ---");
         library.printAllLateFees(3);
 
-
         System.out.println("--- Loans ---");
-        library.lend(book, new Student("S001", "Nadeesha Perera"));
-        library.lend(book, new Staff("ST001", "Mr. Kasun Silva"));
-        library.lend(dvd, new Staff("ST001", "Mr. Kasun Silva"));
+        try {
+            library.lend(book, new Student("S001", "Nadeesha Perera"));
+            library.lend(book, new Staff("ST001", "Mr. Kasun Silva"));
+            library.lend(dvd, new Staff("ST001", "Mr. Kasun Silva"));
+        } catch (lms.exception.ItemNotAvailableException e) {
+            System.out.println("Cannot lend: " + e.getMessage());
+        }
 
         System.out.println("--- Reservations ---");
         library.reserveIfPossible(book, new Staff("ST001", "Mr. Kasun Silva"));
@@ -67,9 +73,29 @@ public class Main {
         System.out.println("--- Members ranked by activity ---");
         library.printMembersByActivity();
 
+        System.out.println("--- Exception Scenarios ---");
+        attempt(library, "B001", "M001"); // normal borrow
+        attempt(library, "B001", "M002"); // already on loan (ItemNotAvailableException)
+        attempt(library, "X404", "M001"); // missing item (ItemNotAvailableException)
+        attempt(library, "B002", "NOPE"); // unknown member (MemberNotFoundException)
 
         //LibraryItem item = new LibraryItem("X", "Y");  experiment 01 lab 03
     }
+
+    private static void attempt(Library library, String itemId, String memberId) {
+        try {
+            library.borrowItem(itemId, memberId);
+            System.out.println("OK: " + memberId + " borrowed " + itemId);
+        } catch (ItemNotAvailableException e) {
+            System.out.println("UNAVAILABLE: " + e.getMessage());
+        } catch (MemberNotFoundException e) {
+            System.out.println("UNKNOWN MEMBER [" + e.getMemberId() + "]: " + e.getMessage());
+        } finally {
+            System.out.println("  (attempt finished for " + itemId + " / " + memberId + ")");
+        }
+    }
+
+
     //LibraryItem item = d1;
 //item.getDurationMinutes();
 

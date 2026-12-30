@@ -66,4 +66,12 @@ public class Member  implements Comparable<Member> {
     public int compareTo(Member o) {
         return this.name.compareTo(o.name);
     }
+
+
+    public void decrementBorrowedCount() {
+        if (this.borrowedCount > 0) {
+            setBorrowedCount(this.borrowedCount - 1);
+        }
+    }
+
 }
