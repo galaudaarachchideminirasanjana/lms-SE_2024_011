@@ -42,21 +42,26 @@ public class Library {
     }
 
     public void listItems(){
-        System.out.println("Items in the library");
+       // System.out.println("Items in the library");
         for(LibraryItem item:items){
             System.out.println(item);
         }
     }
 
     public void listMembers(){
-        System.out.println("registered members");
+       // System.out.println("registered members");
         for(Member member:members){
             System.out.println(member);
         }
     }
+
+    public boolean hasItem(String id) {
+        return items.stream().anyMatch(item -> item.getId().equals(id));
+    }
+
     public void  printAllLateFees(int daysLate){
 
-        System.out.println("Late fees if " + daysLate + " day(s) late ");
+        //System.out.println("Late fees if " + daysLate + " day(s) late ");
         for (LibraryItem item : items) {
             System.out.println(item.getTitle() + " (" + item.getClass().getSimpleName() + "): " + item.calculateLateFee(daysLate));
         }
@@ -72,7 +77,7 @@ public class Library {
             Reservable reservableItem = (Reservable) item;
             reservableItem.reserve(member);
         } else {
-            System.out.println(item.getTitle() + " cannot be reserved.");
+          //  System.out.println(item.getTitle() + " cannot be reserved.");
         }
     }
 
@@ -80,7 +85,7 @@ public class Library {
         List<Member> sortedMembers = new ArrayList<>(members);
         Collections.sort(sortedMembers);
         for (Member m : sortedMembers) {
-            System.out.println(m.getName() + " (" + m.getBorrowedCount() + " borrowed)");
+          //  System.out.println(m.getName() + " (" + m.getBorrowedCount() + " borrowed)");
         }
     }
 
@@ -89,9 +94,9 @@ public class Library {
         public void streamIfPossible(LibraryItem item) {
             if (item instanceof DVD) {
                 DVD dvd = (DVD) item;
-                System.out.println("Streaming " + dvd.getTitle() + " (" + dvd.getDurationMinutes() + " min)..");
+               // System.out.println("Streaming " + dvd.getTitle() + " (" + dvd.getDurationMinutes() + " min)..");
             } else {
-                System.out.println(item.getTitle() + "cant stream it isnt DVD");
+               // System.out.println(item.getTitle() + "cant stream it isnt DVD");
             }
         }
 
