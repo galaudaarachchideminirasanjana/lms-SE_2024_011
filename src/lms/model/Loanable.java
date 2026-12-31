@@ -1,8 +1,8 @@
 package lms.model;
 
-public interface Loanable {
-    void loan(Member member);
-   void returnItem();
+import lms.exception.ItemNotAvailableException;
 
-    void retrurnItem();
+public interface Loanable {
+    void loan(Member member) throws ItemNotAvailableException;
+    void returnItem() throws ItemNotAvailableException;
 }
